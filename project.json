@@ -1,0 +1,28 @@
+{
+  "overview": "RVVM HUB is a full-featured multi-category e-commerce platform with a premium Black/White/Gold design. It includes a complete storefront (home, shop, categories, product details, cart, checkout) plus a powerful admin panel for managing products, categories, orders, inventory, banners, and pricing — all without needing a developer.",
+  "features": [
+    "Full storefront with 8 categories and 50+ products",
+    "Secure admin login with protected dashboard",
+    "Product management — add, edit, delete with image upload",
+    "Category and subcategory management",
+    "Order management with status updates (Pending to Delivered)",
+    "Inventory dashboard with low-stock alerts",
+    "Bulk price and stock editing",
+    "Banner and homepage content management",
+    "3-step checkout with cart persistence",
+    "Mobile-friendly Black/White/Gold premium design"
+  ],
+  "category": "e-commerce",
+  "tags": [
+    "e-commerce",
+    "admin-panel",
+    "inventory-management",
+    "order-management",
+    "product-management",
+    "multi-category",
+    "fashion",
+    "electronics",
+    "india"
+  ],
+  "last_updated": "2026-04-21T07:59:08.486Z"
+}

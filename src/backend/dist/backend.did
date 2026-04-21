@@ -1,0 +1,186 @@
+type StockUpdate = 
+ record {
+   productId: nat;
+   stock: nat;
+ };
+type Review = 
+ record {
+   comment: text;
+   date: text;
+   productId: nat;
+   rating: nat;
+   userName: text;
+ };
+type ProductInput = 
+ record {
+   category: text;
+   description: text;
+   features: vec text;
+   images: vec text;
+   isFeatured: bool;
+   isNew: bool;
+   isTrending: bool;
+   name: text;
+   originalPrice: opt nat;
+   price: nat;
+   rating: float64;
+   reviewCount: nat;
+   stock: nat;
+   subcategory: text;
+ };
+type Product = 
+ record {
+   category: text;
+   description: text;
+   features: vec text;
+   id: nat;
+   images: vec text;
+   isFeatured: bool;
+   isNew: bool;
+   isTrending: bool;
+   name: text;
+   originalPrice: opt nat;
+   price: nat;
+   rating: float64;
+   reviewCount: nat;
+   stock: nat;
+   subcategory: text;
+ };
+type PriceUpdate = 
+ record {
+   originalPrice: opt nat;
+   price: nat;
+   productId: nat;
+ };
+type OrderStatus = 
+ variant {
+   Cancelled;
+   Completed;
+   Confirmed;
+   Delivered;
+   Pending;
+   Shipped;
+ };
+type OrderNote = 
+ record {
+   addedAt: int;
+   note: text;
+ };
+type Order = 
+ record {
+   address: text;
+   city: text;
+   createdAt: int;
+   customerName: text;
+   email: text;
+   id: text;
+   items: vec CartItem;
+   paymentMethod: text;
+   phone: text;
+   pincode: text;
+   state: text;
+   status: text;
+   totalAmount: nat;
+ };
+type DashboardStats = 
+ record {
+   lowStockCount: nat;
+   outOfStockCount: nat;
+   recentOrders: vec AdminOrder;
+   totalOrders: nat;
+   totalProducts: nat;
+ };
+type CategoryInput = 
+ record {
+   icon: text;
+   id: text;
+   name: text;
+   subcategories: vec text;
+ };
+type Category = 
+ record {
+   icon: text;
+   id: text;
+   name: text;
+   subcategories: vec text;
+ };
+type CartItem = 
+ record {
+   productId: nat;
+   quantity: nat;
+ };
+type BannerInput = 
+ record {
+   ctaText: text;
+   imageUrl: text;
+   isActive: bool;
+   order: nat;
+   subtitle: text;
+   title: text;
+ };
+type Banner = 
+ record {
+   createdAt: int;
+   ctaText: text;
+   id: nat;
+   imageUrl: text;
+   isActive: bool;
+   order: nat;
+   subtitle: text;
+   title: text;
+   updatedAt: int;
+ };
+type AdminOrder = 
+ record {
+   address: text;
+   city: text;
+   createdAt: int;
+   customerName: text;
+   email: text;
+   id: text;
+   items: vec record {
+                productId: nat;
+                quantity: nat;
+              };
+   notes: vec OrderNote;
+   paymentMethod: text;
+   phone: text;
+   pincode: text;
+   state: text;
+   status: OrderStatus;
+   totalAmount: nat;
+ };
+service : {
+  adminAddOrderNote: (orderId: text, note: text) -> (bool);
+  adminAddSubcategory: (categoryId: text, subcategory: text) -> (bool);
+  adminBulkUpdatePrices: (updates: vec PriceUpdate) -> ();
+  adminBulkUpdateStock: (updates: vec StockUpdate) -> ();
+  adminClearAndReseed: () -> ();
+  adminCreateBanner: (input: BannerInput) -> (nat);
+  adminCreateCategory: (input: CategoryInput) -> (bool);
+  adminCreateProduct: (input: ProductInput) -> (nat);
+  adminDeleteBanner: (id: nat) -> (bool);
+  adminDeleteCategory: (id: text) -> (bool);
+  adminDeleteProduct: (id: nat) -> (bool);
+  adminGetAllOrders: () -> (vec AdminOrder) query;
+  adminGetDashboardStats: () -> (DashboardStats) query;
+  adminGetLowStockProducts: () -> (vec Product) query;
+  adminGetOrderById: (orderId: text) -> (opt AdminOrder) query;
+  adminRemoveSubcategory: (categoryId: text, subcategory: text) -> (bool);
+  adminSetReorderThreshold: (productId: nat, threshold: nat) -> ();
+  adminUpdateBanner: (id: nat, input: BannerInput) -> (bool);
+  adminUpdateCategory: (id: text, input: CategoryInput) -> (bool);
+  adminUpdateOrderStatus: (orderId: text, status: text) -> (bool);
+  adminUpdateProduct: (id: nat, input: ProductInput) -> (bool);
+  getBanners: () -> (vec Banner) query;
+  getCategories: () -> (vec Category) query;
+  getFeaturedProducts: () -> (vec Product) query;
+  getProductById: (id: nat) -> (opt Product) query;
+  getProducts: () -> (vec Product) query;
+  getProductsByCategory: (category: text) -> (vec Product) query;
+  getProductsBySubcategory: (category: text, subcategory: text) ->
+   (vec Product) query;
+  getReviewsByProduct: (productId: nat) -> (vec Review) query;
+  getTrendingProducts: () -> (vec Product) query;
+  placeOrder: (order: Order) -> (text);
+}

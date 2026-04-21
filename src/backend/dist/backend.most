@@ -1,0 +1,128 @@
+// Version: 1.0.0
+type AdminOrder__641053671 =
+  {
+    address : Text;
+    city : Text;
+    createdAt : Int;
+    customerName : Text;
+    email : Text;
+    id : Text;
+    items : [{productId : Nat; quantity : Nat}];
+    notes : [OrderNote__85670584];
+    paymentMethod : Text;
+    phone : Text;
+    pincode : Text;
+    state : Text;
+    status : OrderStatus__286259485;
+    totalAmount : Nat
+  };
+type Banner__209888280 =
+  {
+    createdAt : Int;
+    ctaText : Text;
+    id : Nat;
+    imageUrl : Text;
+    isActive : Bool;
+    order : Nat;
+    subtitle : Text;
+    title : Text;
+    updatedAt : Int
+  };
+type CartItem__560037112 = {productId : Nat; quantity : Nat};
+type Category__880125154 =
+  {icon : Text; id : Text; name : Text; subcategories : [Text]};
+type Nat__490723111 = Nat__920180692;
+type Nat__920180692 = Nat;
+type OrderNote__85670584 = {addedAt : Int; note : Text};
+type OrderStatus__286259485 =
+  {#Cancelled; #Completed; #Confirmed; #Delivered; #Pending; #Shipped};
+type Order__1002413030 =
+  {
+    address : Text;
+    city : Text;
+    createdAt : Int;
+    customerName : Text;
+    email : Text;
+    id : Text;
+    items : [CartItem__560037112];
+    paymentMethod : Text;
+    phone : Text;
+    pincode : Text;
+    state : Text;
+    status : Text;
+    totalAmount : Nat
+  };
+type Product__541677481 =
+  {
+    category : Text;
+    description : Text;
+    features : [Text];
+    id : Nat;
+    images : [Text];
+    isFeatured : Bool;
+    isNew : Bool;
+    isTrending : Bool;
+    name : Text;
+    originalPrice : ?Nat;
+    price : Nat;
+    rating : Float;
+    reviewCount : Nat;
+    stock : Nat;
+    subcategory : Text
+  };
+type ReorderThreshold__751163717 = {productId : Nat; threshold : Nat};
+type Review__752705643 =
+  {
+    comment : Text;
+    date : Text;
+    productId : Nat;
+    rating : Nat;
+    userName : Text
+  };
+actor {
+  stable adminOrders :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?AdminOrder__641053671]];
+      var elementIndex : Nat__490723111
+    };
+  stable banners :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?Banner__209888280]];
+      var elementIndex : Nat__490723111
+    };
+  stable categories :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?Category__880125154]];
+      var elementIndex : Nat__490723111
+    };
+  stable nextBannerId : [var Nat];
+  stable nextProductId : [var Nat];
+  stable orders :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?Order__1002413030]];
+      var elementIndex : Nat__490723111
+    };
+  stable products :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?Product__541677481]];
+      var elementIndex : Nat__490723111
+    };
+  stable reviews :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?Review__752705643]];
+      var elementIndex : Nat__490723111
+    };
+  stable seedDone : [var Bool];
+  stable thresholds :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?ReorderThreshold__751163717]];
+      var elementIndex : Nat__490723111
+    }
+};
